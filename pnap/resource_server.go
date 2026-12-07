@@ -1349,6 +1349,9 @@ func resourceServerUpdate(d *schema.ResourceData, m interface{}) error {
 				return waitResultError
 			}
 
+		case "reset":
+			return fmt.Errorf("the reset action is no longer supported by the BMC API")
+
 		case "default":
 			return fmt.Errorf("unsupported action")
 		}
